@@ -2,7 +2,7 @@
 
 ## New listening experience
 - Adds a fast Spotlight-style search for songs, albums and artists, opened from Home or with Ctrl/Cmd+K (also /).
-- Keeps recent searches available and provides direct play/open actions for results, using the active profile's existing library.
+- Adds direct play, add-to-queue and album/artist open actions, all scoped to the active profile's existing library.
 - Adds a sleep timer with 15, 30, 45, 60 and 90 minute presets, plus an end-of-song option.
 - Fades audio over 12 seconds before pausing when the sleep timer expires.
 
