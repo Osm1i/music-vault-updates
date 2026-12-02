@@ -113,7 +113,6 @@ jobs:
             cp "$BASE928/tests/fixture_app.py" dist/stage/tests/fixture_app.py
             cp "$BASE928/tests/test_single_album.py" dist/stage/tests/test_single_album.py
             cp "$SRC/install-update.sh" dist/stage/install-update.sh
-            cp "$SRC/patch_single_album.py" dist/stage/patch_single_album.py
             cp "$SRC/patch_v929_experience.py" dist/stage/patch_v929_experience.py
             cp "$SRC/mv929-experience.js" dist/stage/mv929-experience.js
             cp "$SRC/mv929-experience.css" dist/stage/mv929-experience.css
