@@ -86,6 +86,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out release source
         uses: actions/checkout@v4
