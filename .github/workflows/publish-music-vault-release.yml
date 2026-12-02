@@ -104,7 +104,7 @@ jobs:
 
           if [[ "$VERSION" == "9.29.0" ]]; then
             mkdir -p dist/stage/tests dist/9.29-src
-            base64 --decode .github/velocity-9.29/source-bundle.tar.gz.b64 | tar -xzf - -C dist/9.29-src
+            cat .github/velocity-9.29/source-bundle.tar.gz.b64.part-* | base64 --decode | tar -xzf - -C dist/9.29-src
             SRC=dist/9.29-src/mv929-bundle
             cp "$SRC/install-update.sh" dist/stage/install-update.sh
             cp "$SRC/patch_single_album.py" dist/stage/patch_single_album.py
