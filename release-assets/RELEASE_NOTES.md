@@ -11,3 +11,5 @@
 - Reapplies the idempotent 9.28 single-track album fix before installing the new layer.
 - Installer preflights source anchors, backs up the touched files and SQLite database, verifies checksums, restarts the service, smoke-tests core endpoints/assets and rolls back on failure.
 - CI runs the existing single-album regression test, new experience tests and install/forced-rollback simulation before publishing.
+
+- Release package is self-contained; the album compatibility layer and its regression fixtures ship together with the new experience layer.
