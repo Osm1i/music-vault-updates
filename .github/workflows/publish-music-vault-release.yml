@@ -114,8 +114,8 @@ jobs:
             cp "$BASE928/tests/test_single_album.py" dist/stage/tests/test_single_album.py
             cp "$SRC/install-update.sh" dist/stage/install-update.sh
             cp "$SRC/patch_v929_experience.py" dist/stage/patch_v929_experience.py
-            cp "$SRC/mv929-experience.js" dist/stage/mv929-experience.js
-            cp "$SRC/mv929-experience.css" dist/stage/mv929-experience.css
+            cp "$SRC/static/mv929-experience.js" dist/stage/mv929-experience.js
+            cp "$SRC/static/mv929-experience.css" dist/stage/mv929-experience.css
             cp "$SRC/MUSIC_VAULT_RELEASE_VERSION.txt" dist/stage/MUSIC_VAULT_RELEASE_VERSION.txt
             cp "$SRC/tests/"*.py dist/stage/tests/
             python3 -m py_compile dist/stage/patch_single_album.py dist/stage/patch_v929_experience.py dist/stage/tests/test_single_album.py dist/stage/tests/test_v929_experience.py dist/stage/tests/test_installer_e2e.py
