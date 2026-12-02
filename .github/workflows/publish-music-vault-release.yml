@@ -107,12 +107,9 @@ jobs:
             mkdir -p dist/stage/tests dist/9.29-src
             cat .github/velocity-9.29/source-bundle.tar.gz.b64.part-* | base64 --decode | tar -xzf - -C dist/9.29-src
             SRC=dist/9.29-src/mv929-bundle
-            mkdir -p dist/9.28-src
-            base64 --decode .github/velocity-9.28/source-bundle.tar.gz.b64 | tar -xzf - -C dist/9.28-src
-            BASE928=dist/9.28-src/mv928-bundle
-            cp "$BASE928/patch_single_album.py" dist/stage/patch_single_album.py
-            cp "$BASE928/tests/fixture_app.py" dist/stage/tests/fixture_app.py
-            cp "$BASE928/tests/test_single_album.py" dist/stage/tests/test_single_album.py
+            cp "$SRC/patch_single_album.py" dist/stage/patch_single_album.py
+            cp "$SRC/tests/fixture_app.py" dist/stage/tests/fixture_app.py
+            cp "$SRC/tests/test_single_album.py" dist/stage/tests/test_single_album.py
             cp "$SRC/install-update.sh" dist/stage/install-update.sh
             cp "$SRC/patch_v929_experience.py" dist/stage/patch_v929_experience.py
             cp "$SRC/static/mv929-experience.js" dist/stage/mv929-experience.js
