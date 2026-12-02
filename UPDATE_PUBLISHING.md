@@ -58,3 +58,13 @@ For future releases, add a preparation script or package chunk set, update the w
 - Exact source baseline: 9.5.1. Zero-fuzz patch, targeted source/static backups, transactional rollback and post-restart health checks are performed by the installer.
 - Improves first-render time and adds whole-album recovery/quarantine. The existing single-song removal stays.
 - Does not replace the updater routes/client, manifest contract, scheduled update services/timers or user-approved installation step.
+
+
+## Vanguard 9.29.0
+
+- Source bundle: `.github/velocity-9.29/source-bundle.tar.gz.b64.part-*` (ordered chunks reassembled by CI).
+- Adds profile-scoped Spotlight search for songs, albums and artists, recent searches, keyboard shortcuts and direct play/open actions.
+- Adds sleep timer presets and end-of-song mode with a 12-second fade before pause.
+- Retains the existing audio engine, queue, EQ, profile/library behavior, Android touch assets, service worker and updater contract.
+- Reapplies the idempotent 9.28 single-track album fix; installer uses targeted backups, SHA-256 validation, smoke tests and rollback.
+- CI runs album metadata, UI-layer, install-success and forced-rollback tests before publishing v9.29.0.
