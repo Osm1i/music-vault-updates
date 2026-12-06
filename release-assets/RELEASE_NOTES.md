@@ -1,15 +1,20 @@
-# Music Vault v9.29.0 — Spotlight search and smarter listening controls
+# Music Vault v9.30.0 — reliable playback and smoother performance
 
-## New listening experience
-- Adds a fast Spotlight-style search for songs, albums and artists, opened from Home or with Ctrl/Cmd+K (also /).
-- Adds direct play, add-to-queue and album/artist open actions, all scoped to the active profile's existing library.
-- Adds a sleep timer with 15, 30, 45, 60 and 90 minute presets, plus an end-of-song option.
-- Fades audio over 12 seconds before pausing when the sleep timer expires.
+## Playback reliability
+- The player now shows the playing state only after audio confirms playback, with a visible loading state while a track starts.
+- Adds two bounded recovery attempts for interrupted or stalled streams, plus stale-track guards so an earlier selection cannot take over a newer one.
+- Records listening history only after playback actually begins.
+- Shows clearer feedback for browser playback restrictions and unavailable or unsupported media.
+
+## Performance
+- Reduces idle status polling from every 15 seconds to every 45 seconds.
+- Reduces recent-album refreshes to every 90 seconds while idle.
+- Uses 6-second status and 20-second recent-content refreshes during active downloads or scans.
+- Pauses scheduled polling while the app is backgrounded and refreshes when it becomes visible again.
 
 ## Preservation and safety
-- Additive UI layer only: the existing audio element, playback engine, queue, EQ, profiles, library APIs, Android touch support, service worker and updater are not replaced.
-- Reapplies the idempotent 9.28 single-track album fix before installing the new layer.
-- Installer preflights source anchors, backs up the touched files and SQLite database, verifies checksums, restarts the service, smoke-tests core endpoints/assets and rolls back on failure.
-- CI runs the existing single-album regression test, new experience tests and install/forced-rollback simulation before publishing.
+- Keeps the existing audio element, playback engine, queue, EQ/WebAudio, profiles, playlists, favorites, library APIs, Android touch support, PWA/service worker and in-app updater.
+- Preserves Spotlight search, Sleep Timer and the 9.28 single-track album behavior.
+- Installer backs up source, template, database and version; checks package checksums; smoke-tests the app, status API and assets; and rolls back on failure.
+- CI runs the album regression, 9.29 listening-layer regression, 9.30 playback tests and installer rollback simulation before publishing.
 
-- Release package is self-contained; the album compatibility layer and its regression fixtures ship together with the new experience layer.
