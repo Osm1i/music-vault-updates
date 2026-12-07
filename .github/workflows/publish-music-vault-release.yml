@@ -121,8 +121,8 @@ jobs:
             cp "$SRC/MUSIC_VAULT_RELEASE_VERSION.txt" dist/stage/MUSIC_VAULT_RELEASE_VERSION.txt
             cp "$SRC/tests/"*.py dist/stage/tests/
             python3 -m py_compile dist/stage/patch_music_vault_desktop.py dist/stage/musicvault_desktop_routes.py dist/stage/tests/test_desktop_hub.py dist/stage/tests/test_patch.py
-            python3 dist/stage/tests/test_desktop_hub.py
-            python3 dist/stage/tests/test_patch.py
+            PYTHONPATH=dist/stage python3 dist/stage/tests/test_desktop_hub.py
+            PYTHONPATH=dist/stage python3 dist/stage/tests/test_patch.py
             bash -n dist/stage/install-update.sh
             node --check dist/stage/mv931-desktop-hub.js
             grep -q "MUSIC_VAULT_9_31_0_DESKTOP_STUDIO" dist/stage/patch_music_vault_desktop.py
