@@ -123,6 +123,7 @@ jobs:
             cp "$SRC/MUSIC_VAULT_RELEASE_VERSION.txt" dist/stage/MUSIC_VAULT_RELEASE_VERSION.txt
             cp "$SRC/README.md" dist/stage/README.md
             cp "$SRC/tests/"*.py dist/stage/tests/
+            sed -i 's|ROOT / "static/mv932-global-experience.js"|ROOT / "mv932-global-experience.js"|; s|ROOT / "static/mv932-responsive.css"|ROOT / "mv932-responsive.css"|' dist/stage/tests/test_ui_responsive.py
             python3 -m py_compile dist/stage/patch_music_vault_global.py dist/stage/musicvault_desktop_routes.py dist/stage/tests/test_desktop_hub.py dist/stage/tests/test_patch.py dist/stage/tests/test_installer_safety.py dist/stage/tests/test_ui_responsive.py
             for test in test_desktop_hub.py test_patch.py test_installer_safety.py test_ui_responsive.py; do
               PYTHONPATH=dist/stage python3 "dist/stage/tests/$test"
