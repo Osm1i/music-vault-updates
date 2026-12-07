@@ -988,6 +988,15 @@ jobs:
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
           echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
           cat dist/music-vault-update-manifest.json
+      - name: Save verified staging files for inspection
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-vault-9.31-inspection
+          path: dist/stage/
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Publish GitHub Release
         if: github.event_name != 'pull_request'
         env:
