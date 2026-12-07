@@ -1,3 +1,26 @@
+# Music Vault v9.32.0 — Universal Studio, Music Videos & Responsive Experience
+
+## One upgrade across phone, tablet and desktop
+- Turns Studio and Music Videos into normal Music Vault screens, not a desktop-only mode. Both are available in the mobile app; wider screens receive a multi-column Studio layout.
+- Adds responsive Home shortcuts, navigation actions, tablet/desktop layouts, safe-area spacing and landscape/mobile refinements.
+- Adds a live clock, theme presets, optional wallpaper, Now Playing panel and quick controls connected to the existing Music Vault audio element.
+- Adds a single search launcher for Spotify, YouTube, SoundCloud and Apple Music. Provider searches open the corresponding service; authentication and playback remain governed by each provider.
+
+## YouTube Music Videos
+- Paste and save YouTube watch, short, Shorts, live or embed links in a separate Music Videos collection.
+- Retrieves title, channel and thumbnail metadata using YouTube oEmbed, with a safe fallback when metadata is unavailable.
+- Uses YouTube's official embedded player; videos stay as saved link/metadata entries and are not downloaded or converted into audio.
+- Adds profile-scoped video collections and playlists with add, play, remove and delete actions.
+- Starting a video pauses Music Vault audio; closing the video does not unexpectedly resume audio. YouTube embed, region, account and browser restrictions still apply.
+
+## Direct upgrade and preservation
+- Supports direct upgrades from 9.29.0, 9.30.0 or 9.31.0; it does not require installing 9.30 first.
+- Adds new routes, tables, scripts and styles without replacing the existing audio engine, queue, EQ, library, account/profile data, playlists, favorites, Android touch support, PWA or service worker.
+- Takes backups of the source, template, new module/assets, database and version marker; checksums the package, health-checks the running app and new APIs, and rolls back on failure.
+- CI tests YouTube URL validation, video/profile isolation, playlists, patch idempotency, direct-9.29 compatibility, rollback safeguards, responsive layout rules, JavaScript/Python/Bash syntax and ZIP integrity.
+
+---
+
 # Music Vault v9.31.0 — Desktop Studio + YouTube Music Videos
 
 ## Desktop Studio
