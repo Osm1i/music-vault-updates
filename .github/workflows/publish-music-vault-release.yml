@@ -109,7 +109,9 @@ jobs:
 
           if [[ "$VERSION" == "9.31.0" ]]; then
             mkdir -p dist/stage/tests dist/9.31-src
-            cat .github/velocity-9.31/source-bundle.tar.gz.b64.part-* | base64 --decode | tar -xzf - -C dist/9.31-src
+            cat .github/velocity-9.31/source-bundle.tar.gz.b64.part-* > dist/music-vault-9.31-source.tar.gz
+            gzip -t dist/music-vault-9.31-source.tar.gz
+            tar -xzf dist/music-vault-9.31-source.tar.gz -C dist/9.31-src
             SRC=dist/9.31-src/mv931-bundle
             cp "$SRC/install-update.sh" dist/stage/install-update.sh
             cp "$SRC/patch_music_vault_desktop.py" dist/stage/patch_music_vault_desktop.py
