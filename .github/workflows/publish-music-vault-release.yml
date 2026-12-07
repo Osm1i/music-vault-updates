@@ -111,7 +111,7 @@ jobs:
 
           if [[ "$VERSION" == "9.32.0" ]]; then
             mkdir -p dist/stage/tests dist/9.32-src
-            cat .github/velocity-9.32/source-bundle.tar.gz.b64.part-* | base64 --decode > dist/music-vault-9.32-source.tar.gz
+            cat .github/velocity-9.32/source-bundle.tar.gz.b64.part-* > dist/music-vault-9.32-source.tar.gz
             gzip -t dist/music-vault-9.32-source.tar.gz
             tar -xzf dist/music-vault-9.32-source.tar.gz -C dist/9.32-src
             SRC=dist/9.32-src/mv932-bundle
