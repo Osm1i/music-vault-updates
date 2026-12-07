@@ -41,6 +41,7 @@ on:
       - ".github/velocity-9.27/**"
       - ".github/velocity-9.28/**"
       - ".github/velocity-9.29/**"
+      - ".github/velocity-9.31/**"
       - ".github/velocity-9.30/**"
       - "release-assets/RELEASE_NOTES.md"
       - ".github/workflows/publish-music-vault-release.yml"
@@ -73,6 +74,7 @@ on:
       - ".github/velocity-9.26.2/**"
       - ".github/velocity-9.27/**"
       - ".github/velocity-9.29/**"
+      - ".github/velocity-9.31/**"
       - ".github/velocity-9.30/**"
       - "release-assets/RELEASE_NOTES.md"
       - ".github/workflows/publish-music-vault-release.yml"
@@ -105,7 +107,39 @@ jobs:
           rm -rf dist
           mkdir -p dist
 
-          if [[ "$VERSION" == "9.30.0" ]]; then
+          if [[ "$VERSION" == "9.31.0" ]]; then
+            mkdir -p dist/stage/tests dist/9.31-src
+            cat .github/velocity-9.31/source-bundle.tar.gz.b64.part-* | base64 --decode | tar -xzf - -C dist/9.31-src
+            SRC=dist/9.31-src/mv931-bundle
+            cp "$SRC/install-update.sh" dist/stage/install-update.sh
+            cp "$SRC/patch_music_vault_desktop.py" dist/stage/patch_music_vault_desktop.py
+            cp "$SRC/musicvault_desktop_routes.py" dist/stage/musicvault_desktop_routes.py
+            cp "$SRC/static/mv931-desktop-hub.js" dist/stage/mv931-desktop-hub.js
+            cp "$SRC/static/mv931-desktop-hub.css" dist/stage/mv931-desktop-hub.css
+            cp "$SRC/MUSIC_VAULT_RELEASE_VERSION.txt" dist/stage/MUSIC_VAULT_RELEASE_VERSION.txt
+            cp "$SRC/tests/"*.py dist/stage/tests/
+            python3 -m py_compile dist/stage/patch_music_vault_desktop.py dist/stage/musicvault_desktop_routes.py dist/stage/tests/test_desktop_hub.py dist/stage/tests/test_patch.py
+            python3 dist/stage/tests/test_desktop_hub.py
+            python3 dist/stage/tests/test_patch.py
+            bash -n dist/stage/install-update.sh
+            node --check dist/stage/mv931-desktop-hub.js
+            grep -q "MUSIC_VAULT_9_31_0_DESKTOP_STUDIO" dist/stage/patch_music_vault_desktop.py
+            grep -q "mv931-desktop-hub.js?v=9.31.0" dist/stage/patch_music_vault_desktop.py
+            grep -q "mv931-desktop-hub.css?v=9.31.0" dist/stage/patch_music_vault_desktop.py
+            grep -q "register_music_video_routes(app, DB)" dist/stage/patch_music_vault_desktop.py
+            grep -q "9.30.0" dist/stage/install-update.sh
+            grep -q "rollback" dist/stage/install-update.sh
+            find dist/stage -type d -name __pycache__ -prune -exec rm -rf {} +
+            find dist/stage -type f -name '*.pyc' -delete
+            (cd dist/stage && find . -type f ! -name 'SHA256SUMS_9_31_0.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS_9_31_0.txt)
+            (cd dist/stage && sha256sum -c SHA256SUMS_9_31_0.txt)
+            grep -q "9.31.0" dist/stage/install-update.sh
+            test ! -e dist/stage/app.py
+            test ! -e dist/stage/musicvault_update_routes.py
+            test ! -e dist/stage/static/sw.js
+            (cd dist/stage && zip -X -qr ../music-vault-casaos-update.zip .)
+            unzip -t dist/music-vault-casaos-update.zip
+          elif [[ "$VERSION" == "9.30.0" ]]; then
             mkdir -p dist/stage/tests dist/stage/static dist/9.30-src
             cat .github/velocity-9.30/source-bundle.tar.gz.b64.part-* | base64 --decode | tar -xzf - -C dist/9.30-src
             SRC=dist/9.30-src/mv930-bundle
