@@ -1,3 +1,19 @@
+# Music Vault v9.34.0 — LumaBeat installer reliability repair
+
+## Update installation repair
+- Adds package checksum verification, staged template patching, atomic file replacement and persistent failure diagnostics.
+- Validates the actual Music Vault home page and both LumaBeat assets after restart. It no longer fails solely because an unrelated /api/status endpoint is unavailable.
+- Writes a diagnostic log to /var/log/music-vault-update-9.34.0.log and prints the backup and log paths on failure.
+- Automatically restores the template, LumaBeat assets and version marker if service restart or page/asset health checks fail.
+- Adds end-to-end CI simulations for successful installation, service restart failure and HTTP health-check rollback before release publication.
+
+## Existing app and data remain in place
+- LumaBeat remains the in-place Music Vault interface, not a separate app.
+- The installer does not replace the Music Vault backend, database, music files, profiles, playlists, favorites, history, queue, EQ, download system, existing routes or service worker.
+- Supports direct installation over Music Vault 9.29.0 or newer.
+
+---
+
 # Music Vault v9.33.0 — LumaBeat interface redesign
 
 ## LumaBeat is the new Music Vault interface
