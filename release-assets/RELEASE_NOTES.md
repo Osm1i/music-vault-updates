@@ -1,3 +1,23 @@
+# Music Vault v9.33.0 — LumaBeat interface redesign
+
+## LumaBeat is the new Music Vault interface
+- Rebrands the existing Music Vault application as LumaBeat. This is an in-place interface redesign, not a separate Electron app or a second music service.
+- Adds a selectable Desktop / Phone mode switch in the top bar. The choice is saved per browser/device and can be changed at any time.
+- Adds a touch-first phone navigation bar and compact player layout, including safe-area spacing for modern phones.
+- Applies the LumaBeat dark visual system, purple/teal accent lighting, redesigned controls, surfaces and player styling.
+
+## Existing app stays connected
+- Uses the existing Music Vault library, downloaded songs, artwork, profiles, favorites, playlists, listening history, queue, EQ, downloads, search, lyrics, videos, Studio, storage configuration and updater.
+- Does not copy, migrate, reset or replace music files or the application database.
+- Adds only two static presentation assets and a small template include; existing backend routes, audio engine, profile logic, APIs, service worker and downloader remain in place.
+
+## Safety and compatibility
+- Supports direct installation over Music Vault 9.29.0 or newer.
+- Backs up only the touched template, LumaBeat assets and installed-version marker; rolls back those files automatically if restart or health checks fail.
+- CI tests idempotent template patching, JavaScript/Python/Bash syntax, Desktop/Phone mode controls, safe-area layout rules and ZIP integrity.
+
+---
+
 # Music Vault v9.32.0 — Universal Studio, Music Videos & Responsive Experience
 
 ## One upgrade across phone, tablet and desktop
