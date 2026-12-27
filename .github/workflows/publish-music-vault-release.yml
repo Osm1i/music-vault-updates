@@ -114,7 +114,7 @@ jobs:
           if [[ "$VERSION" == "9.33.0" ]]; then
             mkdir -p dist/stage
             tar -xzf .github/velocity-9.33/source-bundle.tar.gz -C dist/stage
-            printf '9.33.0\\n' > dist/stage/MUSIC_VAULT_RELEASE_VERSION.txt
+            printf '9.33.0\n' > dist/stage/MUSIC_VAULT_RELEASE_VERSION.txt
             python3 -m py_compile dist/stage/patch_lumabeat.py dist/stage/tests/test_lumabeat.py
             python3 dist/stage/tests/test_lumabeat.py
             node --check dist/stage/static/lumabeat-experience.js
