@@ -58,6 +58,9 @@ def run(app, fail_restart=False, fail_health=False):
     ctl = fake / "systemctl"
     ctl.write_text('#!/bin/bash\nif [[ "$1" == "restart" && "$FAKE_SYSTEMCTL_FAIL" == "1" ]]; then exit 1; fi\nexit 0\n', encoding="utf-8")
     ctl.chmod(0o755)
+    fake_id = fake / "id"
+    fake_id.write_text('#!/bin/bash\\nif [[ "$1" == "-u" ]]; then echo 0; else /usr/bin/id "$@"; fi\\n', encoding="utf-8")
+    fake_id.chmod(0o755)
     env = {
         "PATH": str(fake) + os.pathsep + os.environ.get("PATH", ""),
         "MUSICVAULT_HOME": str(app), "MUSICVAULT_PORT": str(p),
@@ -65,9 +68,8 @@ def run(app, fail_restart=False, fail_health=False):
         "MUSICVAULT_UPDATE_LOG": str(app.parent / (app.name + ".log")),
         "FAKE_SYSTEMCTL_FAIL": "1" if fail_restart else "0",
     }
-    prefix = ["sudo", "env"] if os.geteuid() != 0 else ["env"]
     try:
-        return subprocess.run(prefix + [f"{k}={v}" for k,v in env.items()] + ["bash", str(INSTALLER)], capture_output=True, text=True)
+        return subprocess.run(["env"] + [f"{k}={v}" for k,v in env.items()] + ["bash", str(INSTALLER)], capture_output=True, text=True)
     finally:
         server.shutdown()
         server.server_close()
