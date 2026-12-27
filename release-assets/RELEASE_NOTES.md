@@ -1,3 +1,23 @@
+# Music Vault v9.35.0 — complete iBaila-style interface replacement
+
+## New interface
+- Replaces the visible Music Vault page with a new responsive interface modeled on the supplied iBaila reference screens. This is a full visible-page replacement, not an overlay skin.
+- Rebuilds the phone and desktop navigation, home/listening screens, library grid, album and artist views, playlists, search, favorites, profile view, mini-player and expanded player.
+- Adds animated cover presentation, album-art color sampling and ambient lighting, depth/cover movement, glass-like player surfaces, smooth screen transitions, animated playback states and synchronized lyric highlighting when timed lyrics are available.
+- Keeps the existing Music Vault audio engine and backend endpoints available in a hidden compatibility runtime while the new interface owns the visible document.
+
+## Existing data and compatibility
+- Preserves the existing music files, database, profile identities, favorites, playlists, listening history, queue, downloads, lyrics, video collection, Studio routes, storage settings and updater.
+- Uses the existing library, artwork, streaming, playlist, profile, search and download APIs instead of introducing a second music database.
+- Supports direct upgrades from Music Vault 9.29.0 or later.
+- Backs up the touched page, new assets and installed-version marker. The installer performs service and HTTP health checks and restores the previous page/assets/marker if installation fails.
+
+## Validation
+- Includes regression tests for full-page replacement, retained player compatibility, idempotent patching, successful installation, served assets and rollback on service restart failure.
+- Package checksums are verified before installation.
+
+---
+
 # Music Vault v9.34.0 — LumaBeat installer reliability repair
 
 ## Update installation repair
