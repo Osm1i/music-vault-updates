@@ -1,0 +1,86 @@
+name: Build and publish Music Vault 9.36.0
+on:
+  push:
+    paths:
+      - ".github/ibaila-source-9.36/**"
+      - ".github/workflows/publish-music-vault-9-36.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Assemble 9.36.0 package
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="9.36.0"
+          mkdir -p dist/stage
+          cp -a .github/ibaila-source-9.36/. dist/stage/
+          test "$(tr -d '\r\n' < dist/stage/MUSIC_VAULT_RELEASE_VERSION.txt)" = "$VERSION"
+          chmod 0644 dist/stage/ibaila-shell.html dist/stage/README.md
+          chmod 0755 dist/stage/install-update.sh
+
+      - name: Run syntax and regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist/stage
+          python3 -m py_compile patch_ibaila.py tests/test_patch_ibaila.py tests/test_installer_e2e.py
+          python3 tests/test_patch_ibaila.py
+          node --check static/ibaila-shell.js
+          node --check static/ibaila-features.js
+          bash -n install-update.sh
+          sudo python3 tests/test_installer_e2e.py
+          grep -q 'MUSIC_VAULT_9_36_0_IBAILA_REPLACEMENT' patch_ibaila.py
+          grep -q 'ibaila-features.js' patch_ibaila.py
+          grep -q 'rollback' install-update.sh
+
+      - name: Build checksummed release ZIP and manifest
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist/stage
+          find . -type d -name __pycache__ -prune -exec rm -rf {} +
+          find . -type f -name '*.pyc' -delete
+          find . -type f ! -name 'SHA256SUMS_9_36_0.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS_9_36_0.txt
+          sha256sum -c SHA256SUMS_9_36_0.txt
+          zip -X -qr ../music-vault-casaos-update.zip .
+          unzip -t ../music-vault-casaos-update.zip
+          cd ../..
+          SHA256="$(sha256sum dist/music-vault-casaos-update.zip | awk '{print $1}')"
+          python3 - "9.36.0" "$SHA256" > dist/music-vault-update-manifest.json <<'PY'
+          import json, sys
+          from pathlib import Path
+          version, digest = sys.argv[1:3]
+          notes = Path("dist/stage/README.md").read_text(encoding="utf-8")
+          print(json.dumps({
+              "schema": 1,
+              "version": version,
+              "asset": "music-vault-casaos-update.zip",
+              "sha256": digest,
+              "notes": notes[:4000]
+          }, indent=2))
+          PY
+          cp dist/stage/README.md dist/RELEASE_NOTES.md
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="v9.36.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/music-vault-casaos-update.zip dist/music-vault-update-manifest.json --clobber
+            gh release edit "$TAG" --title "Music Vault $TAG" --notes-file dist/RELEASE_NOTES.md
+          else
+            gh release create "$TAG" dist/music-vault-casaos-update.zip dist/music-vault-update-manifest.json --title "Music Vault $TAG" --notes-file dist/RELEASE_NOTES.md --target "$GITHUB_SHA"
+          fi
+          echo "Published $TAG"
