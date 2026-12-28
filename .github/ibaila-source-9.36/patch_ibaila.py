@@ -117,7 +117,7 @@ def patch(template: Path, shell_file: Path) -> bool:
     for label, token in checks.items():
         if token not in html:
             raise SystemExit(f"Replacement validation failed: {label} was not retained.")
-    if re.search(r"<style\b", head_markup + body_markup, re.IGNORECASE) or stylesheet_pattern.search(head_markup.replace(CSS, "")):
+    if re.search(r"<style\b", head_markup.replace(critical_style, "") + body_markup, re.IGNORECASE) or stylesheet_pattern.search(head_markup.replace(CSS, "")):
         raise SystemExit("Replacement validation failed: a legacy stylesheet remains visible.")
 
     template.write_text(html, encoding="utf-8")
