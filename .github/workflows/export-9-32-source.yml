@@ -15,7 +15,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/mv32-source" .github/feature-source-inspection-9.32
-          cat .github/velocity-9.32/source-bundle.tar.gz.b64.part-* | base64 --decode | tar -xzf - -C "$RUNNER_TEMP/mv32-source"
+          cat .github/velocity-9.32/source-bundle.tar.gz.b64.part-* > "$RUNNER_TEMP/mv32-source.tar.gz"
+          gzip -t "$RUNNER_TEMP/mv32-source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/mv32-source.tar.gz" -C "$RUNNER_TEMP/mv32-source"
           cp -a "$RUNNER_TEMP/mv32-source/." .github/feature-source-inspection-9.32/
           find .github/feature-source-inspection-9.32 -type d -name __pycache__ -prune -exec rm -rf {} +
           find .github/feature-source-inspection-9.32 -type f -name '*.pyc' -delete
