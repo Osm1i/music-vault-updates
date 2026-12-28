@@ -34,6 +34,15 @@ jobs:
         run: node --check dist/stage/static/ibaila-features.js
       - name: Check rollback installer syntax
         run: bash -n dist/stage/install-update.sh
+      - name: Prepare installer checksum manifest for integration test
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist/stage
+          find . -type d -name __pycache__ -prune -exec rm -rf {} +
+          find . -type f -name '*.pyc' -delete
+          find . -type f ! -name 'SHA256SUMS_9_36_0.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS_9_36_0.txt
+          sha256sum -c SHA256SUMS_9_36_0.txt
       - name: Test installation and forced rollback
         run: sudo python3 dist/stage/tests/test_installer_e2e.py
       - name: Verify release safety markers
