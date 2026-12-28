@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 VERSION = "9.36.0"
-MARKER = "<!-- MUSIC_VAULT_9_35_0_IBAILA_REPLACEMENT -->"
+MARKER = "<!-- MUSIC_VAULT_9_36_0_IBAILA_REPLACEMENT -->"
 CSS = f'<link id="ibaila-shell-css" rel="stylesheet" href="/static/ibaila-shell.css?v={VERSION}">'
 JS = (f'<script id="ibaila-shell-js" src="/static/ibaila-shell.js?v={VERSION}" defer></script>' + f'<script id="ibaila-features-js" src="/static/ibaila-features.js?v={VERSION}" defer></script>')
 
@@ -78,7 +78,7 @@ def patch(template: Path, shell_file: Path) -> bool:
 #ibaila-legacy-runtime audio{visibility:hidden!important;pointer-events:none!important}
 .ib-ambient{pointer-events:none!important}
 </style>"""
-    head_markup = head_markup.rstrip() + "\\n" + critical_style + "\\n" + MARKER + "\\n" + CSS + "\\n"
+    head_markup = head_markup.rstrip() + "\n" + critical_style + "\n" + MARKER + "\n" + CSS + "\n"
 
     shell = shell_file.read_text(encoding="utf-8")
     # Legacy markup is retained for the existing audio element, JS IDs, API
@@ -90,14 +90,14 @@ def patch(template: Path, shell_file: Path) -> bool:
         "pointer-events:none!important;visibility:hidden!important;"
         "z-index:-1000!important;contain:strict!important"
     )
-    scripts = "\\n".join(all_scripts)
+    scripts = "\n".join(all_scripts)
     legacy = (
         '<div id="ibaila-legacy-runtime" class="ib-legacy-runtime" aria-hidden="true" inert '
         + 'style="' + legacy_style + '">'
-        + body_markup + "\\n" + scripts + "</div>"
+        + body_markup + "\n" + scripts + "</div>"
     )
     body = (
-        '<body class="ibaila-body">\\n' + shell + "\\n" + legacy + "\\n" + JS + "\\n</body>"
+        '<body class="ibaila-body">\n' + shell + "\n" + legacy + "\n" + JS + "\n</body>"
     )
 
     html = original[:head_match.start()] + "<head>" + head_markup + "</head>" + original[head_match.end():]
