@@ -65,7 +65,7 @@ rollback() {
   echo "ROLLBACK: restoring original Music Vault template, replacement assets and version marker." >&2
   cp -a "$BACKUP/index.html" "$TEMPLATE" || true
   if [[ -f "$BACKUP/installed_version.txt" ]]; then cp -a "$BACKUP/installed_version.txt" "$VERSION_FILE" || true; else rm -f "$VERSION_FILE"; fi
-  for name in ibaila-shell.js ibaila-shell.css; do
+  for name in ibaila-shell.js ibaila-features.js ibaila-shell.css; do
     if [[ -f "$BACKUP/$name" ]]; then cp -a "$BACKUP/$name" "$APP_ROOT/static/$name" || true; else rm -f "$APP_ROOT/static/$name"; fi
   done
   systemctl restart "$SERVICE" >/dev/null 2>&1 || true
