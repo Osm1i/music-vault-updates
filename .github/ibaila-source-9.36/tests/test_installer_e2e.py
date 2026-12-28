@@ -100,9 +100,11 @@ with tempfile.TemporaryDirectory(prefix="ibaila-installer-e2e-") as tmp:
         result = run_install(success_app, port, fake_bin)
         assert result.returncode == 0, (result.stdout, result.stderr)
         page = (success_app / "templates" / "index.html").read_text(encoding="utf-8")
-        assert "MUSIC_VAULT_9_35_0_IBAILA_REPLACEMENT" in page
+        assert "MUSIC_VAULT_9_36_0_IBAILA_REPLACEMENT" in page
         assert 'id="ibaila-app"' in page
         assert 'id="mvAudio"' in page
+        assert "ibaila-features.js?v=9.36.0" in page
+        assert "__ibailaFeatures936" in (success_app / "static" / "ibaila-features.js").read_text(encoding="utf-8")
         assert (success_app / "data" / "installed_version.txt").read_text().strip() == "9.36.0"
         assert list((success_app / "backups").glob("ibaila-9.36.0-*"))
     finally:
@@ -119,7 +121,7 @@ with tempfile.TemporaryDirectory(prefix="ibaila-installer-e2e-") as tmp:
         result = run_install(rollback_app, port, fake_bin, fail_restart=True)
         assert result.returncode != 0
         restored = (rollback_app / "templates" / "index.html").read_text(encoding="utf-8")
-        assert "Old Music Vault" in restored and "MUSIC_VAULT_9_35_0_IBAILA_REPLACEMENT" not in restored
+        assert "Old Music Vault" in restored and "MUSIC_VAULT_9_36_0_IBAILA_REPLACEMENT" not in restored
         assert (rollback_app / "data" / "installed_version.txt").read_text().strip() == "9.35.0"
         assert (rollback_app / "static" / "ibaila-shell.js").read_text() == "old-js"
         assert (rollback_app / "static" / "ibaila-features.js").read_text() == "old-features-js"
