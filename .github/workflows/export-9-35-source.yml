@@ -1,0 +1,26 @@
+name: Export 9.35 source for inspection
+on:
+  push:
+    paths:
+      - ".github/workflows/export-9-35-source.yml"
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand packaged source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ibaila-source" .github/ibaila-source-inspection
+          cat .github/velocity-9.35/source-bundle.tar.gz.b64.part-* | base64 --decode | tar -xzf - -C "$RUNNER_TEMP/ibaila-source"
+          cp -a "$RUNNER_TEMP/ibaila-source/." .github/ibaila-source-inspection/
+          find .github/ibaila-source-inspection -type d -name __pycache__ -prune -exec rm -rf {} +
+          find .github/ibaila-source-inspection -type f -name '*.pyc' -delete
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/ibaila-source-inspection
+          git commit -m "Export packaged iBaila replacement source for inspection"
+          git push
