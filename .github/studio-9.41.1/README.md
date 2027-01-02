@@ -1,0 +1,2 @@
+# OC STUDIO 9.41.1 · Interface repair
+Reinstalls the complete Frequency interface when the server recorded 9.41.0 but still serves LumaBeat 9.40.0. Includes profile customization, queue editing, animated Home and progressive captions. The installer creates the web app manifest locally, backs up the existing interface, and checks the live page and served assets before committing the version. The update screen reports open app and server versions separately.
